@@ -1,0 +1,42 @@
+title = "Gitleaks configuration"
+description = "Scan for secrets, API keys, and credentials"
+
+[extend]
+# Use Gitleaks default rules as a base
+useDefault = true
+
+[allowlist]
+description = "Allowlist for demo/test fixtures that are not real secrets"
+
+paths = [
+  "tests/",
+  "README.md",
+  ".github/",
+]
+
+regexes = [
+  # Common placeholder patterns used in documentation and tests
+  '''EXAMPLE_KEY''',
+  '''fake[-_]''',
+  '''mock[-_]''',
+  '''demo[-_]''',
+  '''placeholder''',
+  '''your[-_]''',
+  '''<YOUR_''',
+]
+
+stopwords = [
+  "example",
+  "placeholder",
+  "fake",
+  "mock",
+  "test",
+  "demo",
+  "dummy",
+]
+
+[[rules]]
+id = "generic-api-key"
+description = "Generic API Key"
+regex = '''(?i)(api[_\-]?key|apikey)\s*[:=]\s*['"]?[a-zA-Z0-9]{16,}['"]?'''
+severity = "HIGH"
